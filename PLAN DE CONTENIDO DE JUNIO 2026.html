@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario Ejecutivo Junio 2026 — SUPRICOM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        title: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0a1628',
+                            blue: '#002DFD',
+                            accent: '#2563eb',
+                            slate: '#475569',
+                            green: '#00FF88',
+                            success: '#10b981',
+                            warning: '#f59e0b',
+                            danger: '#ef4444'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .slide { display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
+        .slide.active { display: flex; flex-direction: column; opacity: 1; height: 100%; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.35s ease-out forwards; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        .day-row { border-left: 3px solid transparent; }
+        .day-row.mon { border-left-color: #3b82f6; }
+        .day-row.tue { border-left-color: #8b5cf6; }
+        .day-row.wed { border-left-color: #10b981; }
+        .day-row.thu { border-left-color: #f59e0b; }
+        .day-row.fri { border-left-color: #ef4444; }
+
+        .fmt-carrusel  { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+        .fmt-post      { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+        .fmt-video     { background: #fefce8; color: #854d0e; border: 1px solid #fde68a; }
+        .fmt-reel      { background: #fdf2f8; color: #86198f; border: 1px solid #f0abfc; }
+        .fmt-hp        { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+
+        .cat-pill { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+
+        .phase-pill { font-size: 10px; font-weight: 700; letter-spacing: .04em; padding: 3px 10px; border-radius: 999px; }
+        .phase-s1 { background: #dbeafe; color: #1e40af; }
+        .phase-s2 { background: #dcfce7; color: #166534; }
+        .phase-s3 { background: #fef9c3; color: #854d0e; }
+        .phase-s4 { background: #fee2e2; color: #991b1b; }
+
+        .indicator { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; }
+        .dot-supri { width:7px; height:7px; border-radius:50%; background:#f59e0b; display:inline-block; }
+        .dot-hp    { width:7px; height:7px; border-radius:50%; background:#ef4444; display:inline-block; }
+        .dot-rec   { width:7px; height:7px; border-radius:50%; background:#10b981; display:inline-block; }
+
+        .cover-grid {
+            background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0px, rgba(255,255,255,.04) 1px, transparent 1px, transparent 40px),
+                              repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0px, rgba(255,255,255,.04) 1px, transparent 1px, transparent 40px);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 min-h-screen flex items-center justify-center p-2 md:p-6 text-slate-800">
+
+    <div class="relative bg-white w-full max-w-5xl rounded-2xl shadow-2xl border border-slate-700/50 flex flex-col overflow-hidden" style="height:90vh; min-height:560px; max-height:720px;">
+
+        <!-- Header común (oculto en portada) -->
+        <header id="presentation-header" class="hidden px-6 md:px-10 pt-4 pb-2 flex justify-between items-center z-10 border-b border-slate-100 shrink-0">
+            <div class="flex items-center gap-2">
+                <span class="text-[10px] font-bold tracking-widest text-brand-accent uppercase bg-blue-50 px-2.5 py-1 rounded-full">
+                    <i class="fa-solid fa-futbol mr-1"></i>Campaña · Mete un gol con SUPRICOM
+                </span>
+            </div>
+            <div class="text-[10px] text-brand-slate font-semibold">SUPRICOM · Marketing Venezuela · Junio 2026</div>
+        </header>
+
+        <!-- Navegación lateral -->
+        <button onclick="prevSlide()" id="side-prev-btn" class="absolute left-2 top-1/2 -translate-y-1/2 z-30 bg-white/90 border border-slate-200 hover:bg-brand-accent hover:text-white text-slate-700 w-9 h-9 rounded-full shadow-lg flex items-center justify-center transition-all disabled:opacity-20 disabled:pointer-events-none">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button onclick="nextSlide()" id="side-next-btn" class="absolute right-2 top-1/2 -translate-y-1/2 z-30 bg-white/90 border border-slate-200 hover:bg-brand-accent hover:text-white text-slate-700 w-9 h-9 rounded-full shadow-lg flex items-center justify-center transition-all">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <!-- Área de slides -->
+        <div class="px-8 md:px-14 py-4 flex-grow overflow-y-auto flex flex-col z-10">
+
+            <!-- ═══════════════════════════════════════
+                 SLIDE 1: PORTADA
+            ═══════════════════════════════════════ -->
+            <div class="slide active animate-fade-in" id="slide-1">
+                <div class="flex flex-col justify-center items-center text-center h-full my-auto py-4 bg-brand-navy rounded-xl cover-grid -mx-6 md:-mx-6 px-6">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5 border border-white/20" style="background:rgba(0,45,253,.35)">
+                        <i class="fa-solid fa-futbol text-white text-3xl"></i>
+                    </div>
+                    <div class="phase-pill phase-s1 mb-3" style="background:rgba(255,255,255,.12); color:rgba(255,255,255,.8)">Gerencia de Marketing · Venezuela · Q2 2026</div>
+                    <h1 class="font-title text-3xl md:text-5xl font-black text-white leading-tight tracking-tight">
+                        Calendario Ejecutivo<br>
+                        <span style="color:#00FF88">Junio 2026</span>
+                    </h1>
+                    <p class="mt-3 text-sm md:text-base text-slate-300 font-medium max-w-xl">
+                        Campaña <strong class="text-white">«Mete un gol con SUPRICOM»</strong><br>
+                        Incentivo corporativo · Meta de facturación $30.000 · Premio: Los Roques
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-3 justify-center">
+                        <span class="phase-pill phase-s1 text-[10px]"><i class="fa-solid fa-bolt mr-1"></i>S1 · Arranque agresivo</span>
+                        <span class="phase-pill phase-s2 text-[10px]"><i class="fa-solid fa-shield mr-1"></i>S2 · Primer tiempo</span>
+                        <span class="phase-pill phase-s3 text-[10px]"><i class="fa-solid fa-crosshairs mr-1"></i>S3 · Definición</span>
+                        <span class="phase-pill phase-s4 text-[10px]"><i class="fa-solid fa-clock mr-1"></i>S4 · Tiempo de descuento</span>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap gap-3 justify-center text-[10px] font-semibold text-slate-400">
+                        <span class="bg-white/5 border border-white/10 px-3 py-1 rounded-full"><i class="fa-solid fa-bullhorn mr-1 text-blue-400"></i>Gerencia de Marketing</span>
+                        <span class="bg-white/5 border border-white/10 px-3 py-1 rounded-full"><i class="fa-solid fa-users mr-1 text-blue-400"></i>Equipo de Contenido · Venezuela</span>
+                        <span class="bg-white/5 border border-white/10 px-3 py-1 rounded-full"><i class="fa-regular fa-calendar mr-1 text-blue-400"></i>1 – 30 Junio 2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════════════════════════════════
+                 SLIDE 2: LEYENDA Y REGLAS OPERATIVAS
+            ═══════════════════════════════════════ -->
+            <div class="slide animate-fade-in" id="slide-2">
+                <div class="h-full flex flex-col py-1">
+                    <div class="mb-2.5">
+                        <h2 class="font-title text-2xl md:text-3xl font-extrabold text-brand-navy mb-0.5">Cómo leer este calendario</h2>
+                        <p class="text-brand-slate text-xs md:text-sm">Leyenda de formatos, reglas operativas y ajuste de producción audiovisual.</p>
+                    </div>
+
+                    <!-- Alerta operativa — pasante -->
+                    <div class="bg-red-50 border border-red-200 rounded-xl p-3 mb-3">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-red-100 border border-red-200 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-user-minus text-red-500 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-bold text-red-700 mb-0.5">Ajuste operativo — Baja de pasante en sede Caracas</p>
+                                <p class="text-[10px] text-red-600 leading-relaxed">La pasante que apoyaba la producción audiovisual de la sede Caracas, responsable de la generación de videos de Supri con IA, no continuará en el equipo. Producir dos videos de Supri por semana desde una sola operación representaría una sobrecarga crítica de créditos de IA y tiempo de postproducción. En consecuencia, <strong>a partir de la semana 2 se adopta el esquema de 3 videos semanales</strong> distribuidos entre ambas sedes.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Esquema de 3 videos -->
+                    <div class="bg-brand-navy rounded-xl p-3 mb-3">
+                        <p class="text-[10px] font-bold text-slate-300 uppercase tracking-widest mb-2">Esquema audiovisual semanal (S2 en adelante) · 3 videos por semana</p>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="bg-white/10 rounded-lg p-2.5 border border-white/15 text-center">
+                                <div class="w-7 h-7 rounded-full bg-amber-400/20 border border-amber-400/30 flex items-center justify-center mx-auto mb-1.5"><i class="fa-solid fa-robot text-amber-300 text-xs"></i></div>
+                                <p class="text-[10px] font-bold text-white">Supri IA</p>
+                                <p class="text-[9px] text-slate-300 mt-0.5 leading-relaxed">Product showcase estático · Captación lead gen · 1 por semana · boca cerrada siempre</p>
+                            </div>
+                            <div class="bg-white/10 rounded-lg p-2.5 border border-white/15 text-center">
+                                <div class="w-7 h-7 rounded-full bg-blue-400/20 border border-blue-400/30 flex items-center justify-center mx-auto mb-1.5"><i class="fa-solid fa-user text-blue-300 text-xs"></i></div>
+                                <p class="text-[10px] font-bold text-white">Vocero a cámara</p>
+                                <p class="text-[9px] text-slate-300 mt-0.5 leading-relaxed">Persona real · Captación directa de leads · CTA transaccional · sedes rotan semana a semana</p>
+                            </div>
+                            <div class="bg-white/10 rounded-lg p-2.5 border border-white/15 text-center">
+                                <div class="w-7 h-7 rounded-full bg-green-400/20 border border-green-400/30 flex items-center justify-center mx-auto mb-1.5"><i class="fa-solid fa-box-open text-green-300 text-xs"></i></div>
+                                <p class="text-[10px] font-bold text-white">Voz en off · Producto</p>
+                                <p class="text-[9px] text-slate-300 mt-0.5 leading-relaxed">Video detallado de producto o categoría · Sin vocero · Muestra características y argumentos de vitrina</p>
+                            </div>
+                        </div>
+                        <p class="text-[9px] text-slate-400 mt-2 text-center">Valencia y Caracas alternan el rol vocero / voz en off cada semana para equilibrar la carga de producción</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Formatos</p>
+                            <div class="space-y-1.5">
+                                <div class="flex items-center gap-2"><span class="fmt-carrusel text-[10px] font-semibold px-2 py-0.5 rounded">Carrusel</span><span class="text-[10px] text-slate-500">Swipe to learn</span></div>
+                                <div class="flex items-center gap-2"><span class="fmt-post text-[10px] font-semibold px-2 py-0.5 rounded">Post estático</span><span class="text-[10px] text-slate-500">Gráfica directa</span></div>
+                                <div class="flex items-center gap-2"><span class="fmt-video text-[10px] font-semibold px-2 py-0.5 rounded">Video Supri IA</span><span class="text-[10px] text-slate-500">Showcase + lead gen</span></div>
+                                <div class="flex items-center gap-2"><span class="fmt-reel text-[10px] font-semibold px-2 py-0.5 rounded">Vocero a cámara</span><span class="text-[10px] text-slate-500">Lead gen directo</span></div>
+                                <div class="flex items-center gap-2"><span class="fmt-reel text-[10px] font-semibold px-2 py-0.5 rounded" style="background:#f0f9ff;color:#0c4a6e;border-color:#bae6fd">Voz en off · Producto</span><span class="text-[10px] text-slate-500">Detalle de categoría</span></div>
+                                <div class="flex items-center gap-2"><span class="fmt-hp text-[10px] font-semibold px-2 py-0.5 rounded">HP obligatorio</span><span class="text-[10px] text-slate-500">Carrusel HP inamovible</span></div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Indicadores</p>
+                            <div class="space-y-1.5">
+                                <div class="flex items-center gap-2"><span class="dot-supri"></span><span class="text-[10px] text-slate-600 font-medium">Aparición Supri IA</span></div>
+                                <div class="flex items-center gap-2"><span class="dot-hp"></span><span class="text-[10px] text-slate-600 font-medium">Pieza HP obligatoria</span></div>
+                                <div class="flex items-center gap-2"><span class="dot-rec"></span><span class="text-[10px] text-slate-600 font-medium">Día grabación en bloque</span></div>
+                            </div>
+                            <div class="mt-2 bg-amber-50 border border-amber-200 rounded-lg p-2">
+                                <p class="text-[10px] font-bold text-amber-800 mb-0.5"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Regla Supri</p>
+                                <p class="text-[10px] text-amber-700 leading-relaxed">Máx. 1/semana · no consecutivo · boca cerrada · circuitos #00FF88</p>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Reglas operativas</p>
+                            <div class="space-y-1.5">
+                                <div class="flex gap-2 items-start"><i class="fa-solid fa-video text-brand-accent text-xs mt-0.5"></i><p class="text-[10px] text-slate-600 leading-relaxed"><strong>Audiovisual:</strong> solo mié, jue y vie.</p></div>
+                                <div class="flex gap-2 items-start"><i class="fa-solid fa-camera text-green-600 text-xs mt-0.5"></i><p class="text-[10px] text-slate-600 leading-relaxed"><strong>Rodaje en bloque:</strong> lunes en Valencia con el capacitador.</p></div>
+                                <div class="flex gap-2 items-start"><i class="fa-solid fa-robot text-amber-600 text-xs mt-0.5"></i><p class="text-[10px] text-slate-600 leading-relaxed"><strong>Supri IA:</strong> fotos en alta resolución de cajas selladas para conservar créditos.</p></div>
+                                <div class="flex gap-2 items-start"><i class="fa-solid fa-ban text-red-500 text-xs mt-0.5"></i><p class="text-[10px] text-slate-600 leading-relaxed"><strong>Prohibido:</strong> "sorteo", "rifa", "concurso", logos FIFA/Mundial, dados, ruletas.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════════════════════════════════
+                 SLIDE 3: SEMANA 1 (3–5 jun)
+            ═══════════════════════════════════════ -->
+            <div class="slide animate-fade-in" id="slide-3">
+                <div class="h-full flex flex-col py-1">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <span class="phase-pill phase-s1">S1 · Arranque agresivo</span>
+                                <span class="text-[10px] text-slate-400 font-medium">3 – 5 junio 2026</span>
+                            </div>
+                            <h2 class="font-title text-xl md:text-2xl font-extrabold text-brand-navy">Apertura del marcador</h2>
+                        </div>
+                        <div class="text-right hidden md:block">
+                            <p class="text-[10px] text-amber-600 font-semibold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Lun 1 y Mar 2 ya ejecutados</p>
+                            <p class="text-[10px] text-slate-400">HP de esta semana ya salió el martes</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 mb-3">
+                        <span class="cat-pill" style="background:#dbeafe;color:#1e40af">Laptops entrada/media</span>
+                        <span class="cat-pill" style="background:#fee2e2;color:#991b1b">Impresoras HP</span>
+                        <span class="cat-pill" style="background:#dcfce7;color:#166534">Papelería · Resmas</span>
+                        <span class="cat-pill" style="background:#ede9fe;color:#5b21b6">Redes básicas</span>
+                    </div>
+                    <div class="space-y-2 flex-grow overflow-y-auto">
+
+                        <!-- Miércoles 3 -->
+                        <div class="day-row wed bg-slate-50 rounded-xl p-3">
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Miércoles</p>
+                                    <p class="text-[10px] text-slate-400">3 junio</p>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-carrusel text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">El álbum de la semana 1</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5 leading-relaxed">Apertura de "barajitas" por categoría: Laptops, Redes, HP, Papelería. Índice visual para el gerente de compras.</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-post text-[9px] font-bold px-1.5 py-0.5 rounded">Post estático</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Papelería — el suplemento diario</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5 leading-relaxed">Venta cruzada infalible. "Agregar cajas de papel al pedido es la jugada más simple que duplica el ticket."</p>
+                                        <p class="text-[9px] text-blue-600 font-semibold mt-1"><i class="fa-solid fa-arrow-right mr-0.5"></i>CTA: Combo papel + impresora por DM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jueves 4 -->
+                        <div class="day-row thu bg-slate-50 rounded-xl p-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Jueves</p>
+                                    <p class="text-[10px] text-slate-400">4 junio</p>
+                                    <span class="dot-supri mt-1 block"></span>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-carrusel text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Laptops — los delanteros titulares</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5 leading-relaxed">Equipos de alto ticket que abren el marcador. Argumentos de mostrador: margen, rotación, perfil de cliente. Gama media como sweet spot.</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-amber-100">
+                                        <div class="flex items-center gap-1 mb-1"><span class="dot-supri"></span><span class="fmt-video text-[9px] font-bold px-1.5 py-0.5 rounded">Video Supri IA</span></div>
+                                        <p class="font-semibold text-xs text-slate-800">Captación · Inventario inicial</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5 leading-relaxed">Supri con cajas selladas. Hook: "Tu competencia ya armó su alineación de junio."</p>
+                                        <p class="text-[9px] text-blue-600 font-semibold mt-1"><i class="fa-solid fa-arrow-right mr-0.5"></i>CTA: Envía tu RIF → catálogo mayorista</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Viernes 5 -->
+                        <div class="day-row fri bg-slate-50 rounded-xl p-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Viernes</p>
+                                    <p class="text-[10px] text-slate-400">5 junio</p>
+                                    <span class="dot-rec mt-1 block"></span>
+                                    <span class="dot-hp mt-0.5 block"></span>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-red-100">
+                                        <div class="flex items-center gap-1 mb-1"><span class="dot-hp"></span><span class="fmt-hp text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel HP obligatorio</span></div>
+                                        <p class="font-semibold text-xs text-slate-800">Multifunción HP Laser 137fnw</p>
+                                        <p class="text-[10px] font-semibold text-red-400 mt-0.5">Consumible: Tóner HP 105A Negro LaserJet</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5 leading-relaxed">Multifunción láser de entrada: velocidad, ciclo mensual y tóner recurrente como argumento de margen para la tienda.</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-purple-100">
+                                        <span class="fmt-reel text-[9px] font-bold px-1.5 py-0.5 rounded">Reel vocero · Caracas</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Video adelantado Caracas — publicar hoy</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5 leading-relaxed">Material ya grabado. Simultáneo: rodaje intensivo en bloque con el capacitador para inventario S2 y S3.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="mt-2 bg-green-50 border border-green-200 rounded-lg px-3 py-1.5 flex items-center gap-2">
+                        <span class="dot-rec"></span>
+                        <p class="text-[10px] text-green-700 font-medium">Viernes 5: rodaje intensivo en bloque con el capacitador — genera inventario de video para S2 y S3</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════════════════════════════════
+                 SLIDE 4: SEMANA 2 (8–12 jun)
+            ═══════════════════════════════════════ -->
+            <div class="slide animate-fade-in" id="slide-4">
+                <div class="h-full flex flex-col py-1">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <span class="phase-pill phase-s2">S2 · Primer tiempo</span>
+                                <span class="text-[10px] text-slate-400 font-medium">8 – 12 junio 2026</span>
+                            </div>
+                            <h2 class="font-title text-xl md:text-2xl font-extrabold text-brand-navy">Volumen y rotación</h2>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 mb-3">
+                        <span class="cat-pill" style="background:#dbeafe;color:#1e40af">Monitores 22"/24"</span>
+                        <span class="cat-pill" style="background:#fef9c3;color:#854d0e">Componentes RAM/SSD</span>
+                        <span class="cat-pill" style="background:#ede9fe;color:#5b21b6">Redes · Routers</span>
+                        <span class="cat-pill" style="background:#fee2e2;color:#991b1b">HP impresoras</span>
+                        <span class="cat-pill" style="background:#dcfce7;color:#166534">CCTV multi-marca</span>
+                        <span class="cat-pill" style="background:#ffedd5;color:#9a3412">UPS · Energía</span>
+                    </div>
+                    <div class="space-y-2 flex-grow overflow-y-auto">
+
+                        <!-- Lunes 8 -->
+                        <div class="day-row mon bg-slate-50 rounded-xl p-3">
+                            <div class="flex gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Lunes</p>
+                                    <p class="text-[10px] text-slate-400">8 junio</p>
+                                    <span class="dot-rec mt-1 block"></span>
+                                    <p class="text-[9px] text-green-600 font-semibold mt-0.5">Grabación</p>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-carrusel text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">El álbum de la semana 2</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Barajitas: Monitores, Energía, Componentes, HP. Marco: jugadores que sostienen el marcador a mitad de mes.</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-carrusel text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Monitores — amplía tu visión de juego</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Reposición obligatoria corporativa. Argumentos: productividad, volumen constante, margen en accesorios.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Martes 9 -->
+                        <div class="day-row tue bg-slate-50 rounded-xl p-3">
+                            <div class="flex gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Martes</p>
+                                    <p class="text-[10px] text-slate-400">9 junio</p>
+                                    <span class="dot-hp mt-1 block"></span>
+                                    <span class="dot-supri mt-0.5 block"></span>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-red-100">
+                                        <div class="flex items-center gap-1 mb-1"><span class="dot-hp"></span><span class="fmt-hp text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel HP obligatorio</span></div>
+                                        <p class="font-semibold text-xs text-slate-800">Impresora HP 583 Smart Tank</p>
+                                        <p class="text-[10px] font-semibold text-red-400 mt-0.5">Consumibles: Tintas GT52 y GT53</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Smart Tank de tinta continua: bajo costo por página como argumento de vitrina residencial y rotación rápida.</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-amber-100">
+                                        <div class="flex items-center gap-1 mb-1"><span class="dot-supri"></span><span class="fmt-video text-[9px] font-bold px-1.5 py-0.5 rounded">Video Supri IA</span></div>
+                                        <p class="font-semibold text-xs text-slate-800">Tarjeta roja — quiebre de stock</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Hook: "El error que te deja fuera del partido." Quedarte sin RAM/SSD a mitad de mes.</p>
+                                        <p class="text-[9px] text-blue-600 font-semibold mt-1"><i class="fa-solid fa-arrow-right mr-0.5"></i>CTA: Regístrate como cliente mayorista · link bio</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Miércoles 10 -->
+                        <div class="day-row wed bg-slate-50 rounded-xl p-3">
+                            <div class="flex gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Miércoles</p>
+                                    <p class="text-[10px] text-slate-400">10 junio</p>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-carrusel text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Redes — el mediocampo táctico</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Linksys vs opciones de hogar. Cómo perfilar al cliente en mostrador sin perder margen.</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-post text-[9px] font-bold px-1.5 py-0.5 rounded">Post estático</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">SSD/Memorias — la sustitución clave</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Servicio técnico de mayor rotación y liquidez. Gráfica directa, sin precio, tono consultivo.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jueves 11 -->
+                        <div class="day-row thu bg-slate-50 rounded-xl p-3">
+                            <div class="flex gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Jueves</p>
+                                    <p class="text-[10px] text-slate-400">11 junio</p>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-carrusel text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">CCTV multi-marca — el VAR de tu negocio</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Cámaras como sistema innegociable. Argumento: el cliente corporativo no negocia este ítem.</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-blue-100">
+                                        <span class="fmt-reel text-[9px] font-bold px-1.5 py-0.5 rounded">Vocero a cámara · Valencia</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">UPS y energía — tener banca profunda</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Por qué no tener UPS envía a tu cliente a la competencia. Vocero a cámara, tono directo, CTA transaccional.</p>
+                                        <p class="text-[9px] text-blue-600 font-semibold mt-1"><i class="fa-solid fa-arrow-right mr-0.5"></i>CTA lead gen: Lista de precios protección eléctrica al DM + RIF</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Viernes 12 -->
+                        <div class="day-row fri bg-slate-50 rounded-xl p-3">
+                            <div class="flex gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Viernes</p>
+                                    <p class="text-[10px] text-slate-400">12 junio</p>
+                                    <span class="dot-hp mt-1 block"></span>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-red-100">
+                                        <div class="flex items-center gap-1 mb-1"><span class="dot-hp"></span><span class="fmt-hp text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel HP obligatorio</span></div>
+                                        <p class="font-semibold text-xs text-slate-800">HP LaserJet Pro 4103FDW</p>
+                                        <p class="text-[10px] font-semibold text-red-400 mt-0.5">Consumible: Tóner HP 151A Negro LaserJet</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Impresión inalámbrica y administración de red para el cliente corporativo. Tóner 151A como venta recurrente de alto margen.</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-sky-100">
+                                        <span class="fmt-reel text-[9px] font-bold px-1.5 py-0.5 rounded" style="background:#f0f9ff;color:#0c4a6e;border-color:#bae6fd">Voz en off · Producto · Caracas</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Combos armados — agilidad logística para el comprador corporativo</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Video detallado sin vocero: cómo despachar combos de hardware reduce fricciones al comprador corporativo. Muestra los productos en pantalla con voz en off consultiva.</p>
+                                        <p class="text-[9px] text-blue-600 font-semibold mt-1"><i class="fa-solid fa-arrow-right mr-0.5"></i>CTA: Ejecutivos dedicados a tiendas · Escríbenos para facturar</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="mt-2 bg-green-50 border border-green-200 rounded-lg px-3 py-1.5 flex items-center gap-3">
+                        <span class="dot-rec"></span><p class="text-[10px] text-green-700 font-medium">Lun 8: grabación en bloque Valencia</p>
+                        <span class="dot-supri"></span><p class="text-[10px] text-amber-700 font-medium">Supri: mar 9</p>
+                        <i class="fa-solid fa-user text-blue-500 text-[9px]"></i><p class="text-[10px] text-blue-700 font-medium">Vocero a cámara: Valencia (jue 11)</p>
+                        <i class="fa-solid fa-box-open text-sky-500 text-[9px]"></i><p class="text-[10px] text-sky-700 font-medium">Voz en off: Caracas (vie 12)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════════════════════════════════
+                 SLIDE 5: SEMANA 3 (15–19 jun)
+            ═══════════════════════════════════════ -->
+            <div class="slide animate-fade-in" id="slide-5">
+                <div class="h-full flex flex-col py-1">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <span class="phase-pill phase-s3">S3 · La definición</span>
+                                <span class="text-[10px] text-slate-400 font-medium">15 – 19 junio 2026</span>
+                            </div>
+                            <h2 class="font-title text-xl md:text-2xl font-extrabold text-brand-navy">Portafolio cruzado e integración</h2>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 mb-3">
+                        <span class="cat-pill" style="background:#dbeafe;color:#1e40af">Laptops corporativas</span>
+                        <span class="cat-pill" style="background:#fef9c3;color:#854d0e">Epson C11CK24301</span>
+                        <span class="cat-pill" style="background:#ede9fe;color:#5b21b6">AP · Mesh corporativo</span>
+                        <span class="cat-pill" style="background:#fee2e2;color:#991b1b">HP multifunción láser</span>
+                        <span class="cat-pill" style="background:#dcfce7;color:#166534">Cables · Patch cords</span>
+                        <span class="cat-pill" style="background:#ffedd5;color:#9a3412">Mix cruzado Laptops+UPS+Redes</span>
+                    </div>
+                    <div class="space-y-2 flex-grow overflow-y-auto">
+
+                        <!-- Lunes 15 -->
+                        <div class="day-row mon bg-slate-50 rounded-xl p-3">
+                            <div class="flex gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Lunes</p>
+                                    <p class="text-[10px] text-slate-400">15 junio</p>
+                                    <span class="dot-rec mt-1 block"></span>
+                                    <p class="text-[9px] text-green-600 font-semibold mt-0.5">Grabación</p>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-carrusel text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">El álbum de la semana 3</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Barajitas: Laptops corporativas, Epson, Energía de respaldo, HP. "Titulares indiscutibles de la segunda mitad."</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-carrusel text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Laptops corporativas — titulares indiscutibles</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Preguntas clave en mostrador para cerrar equipos B2B. El vendedor como asesor técnico, no como cajero.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Martes 16 -->
+                        <div class="day-row tue bg-slate-50 rounded-xl p-3">
+                            <div class="flex gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Martes</p>
+                                    <p class="text-[10px] text-slate-400">16 junio</p>
+                                    <span class="dot-hp mt-1 block"></span>
+                                    <span class="dot-supri mt-0.5 block"></span>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-red-100">
+                                        <div class="flex items-center gap-1 mb-1"><span class="dot-hp"></span><span class="fmt-hp text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel HP obligatorio</span></div>
+                                        <p class="font-semibold text-xs text-slate-800">HP Smart Tank 720</p>
+                                        <p class="text-[10px] font-semibold text-red-400 mt-0.5">Consumibles: Tintas GT52 y GT53</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Smart Tank inalámbrica dúplex. Argumento B2B: costo operativo reducido medible vs. láser para firmas contables.</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-amber-100">
+                                        <div class="flex items-center gap-1 mb-1"><span class="dot-supri"></span><span class="fmt-video text-[9px] font-bold px-1.5 py-0.5 rounded">Video Supri IA</span></div>
+                                        <p class="font-semibold text-xs text-slate-800">Aceleración Q3 — gráfico de subida</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Hook: "El Q3 se acerca. Las tiendas que planifican hoy dominan julio."</p>
+                                        <p class="text-[9px] text-blue-600 font-semibold mt-1"><i class="fa-solid fa-arrow-right mr-0.5"></i>CTA: Inventario en tiempo real · envía tu RIF</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Miércoles 17 -->
+                        <div class="day-row wed bg-slate-50 rounded-xl p-3">
+                            <div class="flex gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Miércoles</p>
+                                    <p class="text-[10px] text-slate-400">17 junio</p>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-carrusel text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Epson C11CK24301 — veterano corporativo</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Por qué este modelo domina la rotación B2B. Tono técnico: criterio de asesor, no catálogo.</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-carrusel text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Access Points y Mesh — control total de la cancha</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Redes corporativas como protección de proyectos. El AP de hoy genera el pedido del switch la próxima semana.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jueves 18 -->
+                        <div class="day-row thu bg-slate-50 rounded-xl p-3">
+                            <div class="flex gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Jueves</p>
+                                    <p class="text-[10px] text-slate-400">18 junio</p>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-post text-[9px] font-bold px-1.5 py-0.5 rounded">Post estático</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Cables y Patch cords — pases cortos seguros</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Insumos de bajo ticket que protegen el flujo de caja diario. Sin precio, tono consultivo.</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-blue-100">
+                                        <span class="fmt-reel text-[9px] font-bold px-1.5 py-0.5 rounded">Vocero a cámara · Caracas</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">El pedido cruzado — Laptops + UPS + Redes</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Vocero a cámara explicando el mix de portafolio para elevar el ticket. Perspectiva del margen de la tienda. Tono de asesor, no de vendedor.</p>
+                                        <p class="text-[9px] text-blue-600 font-semibold mt-1"><i class="fa-solid fa-arrow-right mr-0.5"></i>CTA: Nuestros asesores arman el mix por ti · Cotización por DM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Viernes 19 -->
+                        <div class="day-row fri bg-slate-50 rounded-xl p-3">
+                            <div class="flex gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Viernes</p>
+                                    <p class="text-[10px] text-slate-400">19 junio</p>
+                                    <span class="dot-hp mt-1 block"></span>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-red-100">
+                                        <div class="flex items-center gap-1 mb-1"><span class="dot-hp"></span><span class="fmt-hp text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel HP obligatorio</span></div>
+                                        <p class="font-semibold text-xs text-slate-800">HP Smart Tank 580</p>
+                                        <p class="text-[10px] font-semibold text-red-400 mt-0.5">Consumibles: Tintas GT52 y GT53</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Smart Tank multifunción de alto volumen. Alto margen en tintas recurrentes; nicho creativo y de agencias con demanda constante.</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-sky-100">
+                                        <span class="fmt-reel text-[9px] font-bold px-1.5 py-0.5 rounded" style="background:#f0f9ff;color:#0c4a6e;border-color:#bae6fd">Voz en off · Producto · Valencia</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Consumibles — protección de liquidez diaria</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Video detallado sin vocero: recorrido visual por tintas y tóners como categoría de flujo constante. Cómo los consumibles sostienen la caja en semanas bajas de hardware.</p>
+                                        <p class="text-[9px] text-blue-600 font-semibold mt-1"><i class="fa-solid fa-arrow-right mr-0.5"></i>CTA: ¿Aún no eres cliente? Escríbenos al link del perfil</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="mt-2 bg-green-50 border border-green-200 rounded-lg px-3 py-1.5 flex items-center gap-3">
+                        <span class="dot-rec"></span><p class="text-[10px] text-green-700 font-medium">Lun 15: grabación en bloque Valencia</p>
+                        <span class="dot-supri"></span><p class="text-[10px] text-amber-700 font-medium">Supri: mar 16</p>
+                        <i class="fa-solid fa-user text-blue-500 text-[9px]"></i><p class="text-[10px] text-blue-700 font-medium">Vocero a cámara: Caracas (jue 18)</p>
+                        <i class="fa-solid fa-box-open text-sky-500 text-[9px]"></i><p class="text-[10px] text-sky-700 font-medium">Voz en off: Valencia (vie 19)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════════════════════════════════
+                 SLIDE 6: SEMANA 4a (22–25 jun)
+            ═══════════════════════════════════════ -->
+            <div class="slide animate-fade-in" id="slide-6">
+                <div class="h-full flex flex-col py-1">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <span class="phase-pill phase-s4">S4 · Tiempo de descuento</span>
+                                <span class="text-[10px] text-slate-400 font-medium">22 – 25 junio 2026</span>
+                            </div>
+                            <h2 class="font-title text-xl md:text-2xl font-extrabold text-brand-navy">Urgencia real · Cierre Q3</h2>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 mb-3">
+                        <span class="cat-pill" style="background:#dbeafe;color:#1e40af">Periféricos gaming</span>
+                        <span class="cat-pill" style="background:#fef9c3;color:#854d0e">SmartHome · Domótica</span>
+                        <span class="cat-pill" style="background:#ede9fe;color:#5b21b6">Protección eléctrica</span>
+                        <span class="cat-pill" style="background:#fee2e2;color:#991b1b">HP volumen empresarial</span>
+                        <span class="cat-pill" style="background:#dcfce7;color:#166534">Tintas y tóners</span>
+                    </div>
+                    <div class="space-y-2 flex-grow overflow-y-auto">
+
+                        <!-- Lunes 22 -->
+                        <div class="day-row mon bg-slate-50 rounded-xl p-3">
+                            <div class="flex gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Lunes</p>
+                                    <p class="text-[10px] text-slate-400">22 junio</p>
+                                    <span class="dot-rec mt-1 block"></span>
+                                    <p class="text-[9px] text-green-600 font-semibold mt-0.5">Grabación</p>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-carrusel text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">El álbum de la semana 4</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Barajitas: Periféricos Gaming, Domótica, Protección Eléctrica, HP. "El tiempo de descuento exige a los especialistas."</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-carrusel text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Gaming — la liga de alto rendimiento</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Redragon y Havit: marcas que el mercado busca por nombre. Combos: mouse + teclado + headset.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Martes 23 -->
+                        <div class="day-row tue bg-slate-50 rounded-xl p-3">
+                            <div class="flex gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Martes</p>
+                                    <p class="text-[10px] text-slate-400">23 junio</p>
+                                    <span class="dot-hp mt-1 block"></span>
+                                    <span class="dot-supri mt-0.5 block"></span>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-red-100">
+                                        <div class="flex items-center gap-1 mb-1"><span class="dot-hp"></span><span class="fmt-hp text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel HP obligatorio</span></div>
+                                        <p class="font-semibold text-xs text-slate-800">HP Color LaserJet Pro 4303fdw</p>
+                                        <p class="text-[10px] font-semibold text-red-400 mt-0.5">Consumible: Tóner HP LaserJet 230A</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Láser color corporativo para PDV y espacios reducidos. El cliente de 20m² también demanda impresión en color de calidad.</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-amber-100">
+                                        <div class="flex items-center gap-1 mb-1"><span class="dot-supri"></span><span class="fmt-video text-[9px] font-bold px-1.5 py-0.5 rounded">Video Supri IA</span></div>
+                                        <p class="font-semibold text-xs text-slate-800">Urgencia de cierre — Supri marca el reloj</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Hook: "Se acaba el tiempo para abastecerte al mejor precio." Urgencia real, no artificial.</p>
+                                        <p class="text-[9px] text-blue-600 font-semibold mt-1"><i class="fa-solid fa-arrow-right mr-0.5"></i>CTA: Envía tu RIF → lista de disponibilidad inmediata</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Miércoles 24 -->
+                        <div class="day-row wed bg-slate-50 rounded-xl p-3">
+                            <div class="flex gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Miércoles</p>
+                                    <p class="text-[10px] text-slate-400">24 junio</p>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-carrusel text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">SmartHome y domótica — táctica del futuro</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Venta cruzada: router → cámara → NVR. La cadena empieza con el primer ítem en vitrina.</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-carrusel text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Protección eléctrica — defensa contra el clima</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Anticipar lluvias jun-jul. Blindar inventario de reguladores. Urgencia climática venezolana real.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jueves 25 -->
+                        <div class="day-row thu bg-slate-50 rounded-xl p-3">
+                            <div class="flex gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Jueves</p>
+                                    <p class="text-[10px] text-slate-400">25 junio</p>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-post text-[9px] font-bold px-1.5 py-0.5 rounded">Post estático</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Tintas y tóners — el entrenamiento físico</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Consumibles como rutina de caja diaria. "El equipo que entrena todos los días no depende de la inspiración."</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-blue-100">
+                                        <span class="fmt-reel text-[9px] font-bold px-1.5 py-0.5 rounded">Vocero a cámara · Valencia</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Planificación Q3 — la pretemporada inicia hoy</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Vocero a cámara evaluando el cierre del mes y qué categorías crecen en jul-ago. Tono de análisis de partido: qué jugadas ejecutar antes del pitazo.</p>
+                                        <p class="text-[9px] text-blue-600 font-semibold mt-1"><i class="fa-solid fa-arrow-right mr-0.5"></i>CTA: Si tu proveedor no te acompaña en la planificación, contáctanos</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="mt-2 bg-green-50 border border-green-200 rounded-lg px-3 py-1.5 flex items-center gap-3">
+                        <span class="dot-rec"></span><p class="text-[10px] text-green-700 font-medium">Lun 22: grabación en bloque Valencia</p>
+                        <span class="dot-supri"></span><p class="text-[10px] text-amber-700 font-medium">Supri: mar 23</p>
+                        <i class="fa-solid fa-user text-blue-500 text-[9px]"></i><p class="text-[10px] text-blue-700 font-medium">Vocero a cámara: Valencia (jue 25)</p>
+                        <i class="fa-solid fa-box-open text-sky-500 text-[9px]"></i><p class="text-[10px] text-sky-700 font-medium">Voz en off: Caracas (vie 26)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════════════════════════════════
+                 SLIDE 7: SEMANA 4b + CIERRE (26–30 jun)
+            ═══════════════════════════════════════ -->
+            <div class="slide animate-fade-in" id="slide-7">
+                <div class="h-full flex flex-col py-1">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <span class="phase-pill phase-s4">S4 · Tiempo de descuento · Cierre</span>
+                                <span class="text-[10px] text-slate-400 font-medium">26 – 30 junio 2026</span>
+                            </div>
+                            <h2 class="font-title text-xl md:text-2xl font-extrabold text-brand-navy">Pitazo final y cierre de semestre</h2>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 mb-3">
+                        <span class="cat-pill" style="background:#fee2e2;color:#991b1b">HP Smart Tank 581 · LaserJet Pro 4003dw</span>
+                        <span class="cat-pill" style="background:#dbeafe;color:#1e40af">Tendencias Q3</span>
+                        <span class="cat-pill" style="background:#dcfce7;color:#166534">Cierre institucional</span>
+                    </div>
+                    <div class="space-y-2 flex-grow overflow-y-auto">
+
+                        <!-- Viernes 26 -->
+                        <div class="day-row fri bg-slate-50 rounded-xl p-3">
+                            <div class="flex gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Viernes</p>
+                                    <p class="text-[10px] text-slate-400">26 junio</p>
+                                    <span class="dot-hp mt-1 block"></span>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-red-100">
+                                        <div class="flex items-center gap-1 mb-1"><span class="dot-hp"></span><span class="fmt-hp text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel HP obligatorio</span></div>
+                                        <p class="font-semibold text-xs text-slate-800">HP Smart Tank 581</p>
+                                        <p class="text-[10px] font-semibold text-red-400 mt-0.5">Consumibles: Tintas GT52 y GT53</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Smart Tank inalámbrica. Argumento de Q3: las licitaciones de jul-ago se cierran en junio — tener la tinta disponible es ventaja táctica.</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-sky-100">
+                                        <span class="fmt-reel text-[9px] font-bold px-1.5 py-0.5 rounded" style="background:#f0f9ff;color:#0c4a6e;border-color:#bae6fd">Voz en off · Producto · Caracas</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Diversificación estratégica de inventario B2B</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Video detallado sin vocero: recorrido visual por el portafolio cruzado de cierre de mes. Cómo armar un inventario diversificado que responda al pico de julio.</p>
+                                        <p class="text-[9px] text-blue-600 font-semibold mt-1"><i class="fa-solid fa-arrow-right mr-0.5"></i>CTA: Cerramos el mes sumando tiendas · Abre tu cuenta mayorista</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lunes 29 -->
+                        <div class="day-row mon bg-slate-50 rounded-xl p-3">
+                            <div class="flex gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Lunes</p>
+                                    <p class="text-[10px] text-slate-400">29 junio</p>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-carrusel text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Tendencias Q3 — análisis técnico consultivo</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Qué familias tecnológicas dominarán jul-ago. El Director Técnico planifica la próxima temporada.</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-post text-[9px] font-bold px-1.5 py-0.5 rounded">Post estático</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Cuenta regresiva — 24 horas para el silbatazo</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Urgencia real de cierre de mes mayorista. El gerente de compras que actúa hoy optimiza el mes.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Martes 30 -->
+                        <div class="day-row tue bg-slate-50 rounded-xl p-3">
+                            <div class="flex gap-2">
+                                <div class="w-16 shrink-0">
+                                    <p class="font-bold text-xs text-slate-700">Martes</p>
+                                    <p class="text-[10px] text-slate-400">30 junio</p>
+                                    <span class="dot-hp mt-1 block"></span>
+                                </div>
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    <div class="bg-white rounded-lg p-2.5 border border-red-100">
+                                        <div class="flex items-center gap-1 mb-1"><span class="dot-hp"></span><span class="fmt-hp text-[9px] font-bold px-1.5 py-0.5 rounded">Carrusel HP obligatorio</span></div>
+                                        <p class="font-semibold text-xs text-slate-800">HP LaserJet Pro 4003dw</p>
+                                        <p class="text-[10px] font-semibold text-red-400 mt-0.5">Consumible: Tóner HP LaserJet 151A</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Láser monocromo de alto volumen. Cierre de mes con el argumento definitivo: reposición sólida de tóner para el arranque del Q3.</p>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-2.5 border border-slate-100">
+                                        <span class="fmt-post text-[9px] font-bold px-1.5 py-0.5 rounded">Post estático</span>
+                                        <p class="font-semibold text-xs text-slate-800 mt-1">Cierre oficial — marcador cerrado</p>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Tono institucional, sin promo. "El mes cerró. La relación continúa." Posicionamiento hacia julio.</p>
+                                        <p class="text-[9px] font-bold mt-1" style="color:#002DFD">SUPRICOM. Tu mayorista de confianza. 🦁</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="mt-2 bg-red-50 border border-red-200 rounded-lg px-3 py-1.5 flex items-center gap-3">
+                        <span class="dot-hp"></span><p class="text-[10px] text-red-700 font-medium">HP: vie 26 + mar 30 · Cierre de mes con doble HP</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════════════════════════════════
+                 SLIDE 8: RESUMEN EJECUTIVO
+            ═══════════════════════════════════════ -->
+            <div class="slide animate-fade-in" id="slide-8">
+                <div class="h-full flex flex-col py-1">
+                    <div class="mb-3">
+                        <h2 class="font-title text-2xl md:text-3xl font-extrabold text-brand-navy mb-0.5">Resumen ejecutivo del mes</h2>
+                        <p class="text-brand-slate text-xs md:text-sm">Totales de producción y reglas de cumplimiento para el equipo.</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                        <div class="bg-blue-50 rounded-xl p-3 text-center border border-blue-100">
+                            <p class="text-2xl font-black text-brand-navy">30</p>
+                            <p class="text-[10px] font-semibold text-brand-slate mt-0.5">Piezas totales</p>
+                        </div>
+                        <div class="bg-red-50 rounded-xl p-3 text-center border border-red-100">
+                            <p class="text-2xl font-black text-red-700">8</p>
+                            <p class="text-[10px] font-semibold text-brand-slate mt-0.5">Carruseles HP obligatorios</p>
+                        </div>
+                        <div class="bg-amber-50 rounded-xl p-3 text-center border border-amber-100">
+                            <p class="text-2xl font-black text-amber-700">4</p>
+                            <p class="text-[10px] font-semibold text-brand-slate mt-0.5">Apariciones Supri IA</p>
+                        </div>
+                        <div class="bg-green-50 rounded-xl p-3 text-center border border-green-100">
+                            <p class="text-2xl font-black text-green-700">3</p>
+                            <p class="text-[10px] font-semibold text-brand-slate mt-0.5">Días grabación en bloque</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 flex-grow">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+                            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Apariciones Supri IA</p>
+                            <div class="space-y-1">
+                                <div class="flex items-center justify-between text-xs"><span class="flex items-center gap-1.5"><span class="dot-supri"></span>Jueves 4 jun</span><span class="text-slate-500">Captación · inventario inicial</span></div>
+                                <div class="flex items-center justify-between text-xs"><span class="flex items-center gap-1.5"><span class="dot-supri"></span>Martes 9 jun</span><span class="text-slate-500">Tarjeta roja · quiebre de stock</span></div>
+                                <div class="flex items-center justify-between text-xs"><span class="flex items-center gap-1.5"><span class="dot-supri"></span>Martes 16 jun</span><span class="text-slate-500">Gráfico Q3 · aceleración</span></div>
+                                <div class="flex items-center justify-between text-xs"><span class="flex items-center gap-1.5"><span class="dot-supri"></span>Martes 23 jun</span><span class="text-slate-500">Reloj · urgencia de cierre</span></div>
+                            </div>
+                            <p class="text-[9px] text-slate-400 italic mt-1">Máx. 1/semana · nunca consecutivo · siempre boca cerrada · circuitos #00FF88</p>
+                        </div>
+                        <div class="bg-red-50 border border-red-200 rounded-xl p-3 space-y-1.5">
+                            <p class="text-[10px] font-bold text-red-700 uppercase tracking-widest"><span class="dot-hp mr-1"></span>Calendario HP obligatorio — junio</p>
+                            <div class="space-y-1">
+                                <div class="flex items-start gap-2 text-[10px]"><span class="text-red-400 font-bold shrink-0 w-14">Vie 05/06</span><span class="text-slate-600">Multifunción HP Laser 137fnw · Tóner 105A</span></div>
+                                <div class="flex items-start gap-2 text-[10px]"><span class="text-red-400 font-bold shrink-0 w-14">Mar 09/06</span><span class="text-slate-600">HP Smart Tank 583 · Tintas GT52 y GT53</span></div>
+                                <div class="flex items-start gap-2 text-[10px]"><span class="text-red-400 font-bold shrink-0 w-14">Vie 12/06</span><span class="text-slate-600">HP LaserJet Pro 4103FDW · Tóner 151A</span></div>
+                                <div class="flex items-start gap-2 text-[10px]"><span class="text-red-400 font-bold shrink-0 w-14">Mar 16/06</span><span class="text-slate-600">HP Smart Tank 720 · Tintas GT52 y GT53</span></div>
+                                <div class="flex items-start gap-2 text-[10px]"><span class="text-red-400 font-bold shrink-0 w-14">Vie 19/06</span><span class="text-slate-600">HP Smart Tank 580 · Tintas GT52 y GT53</span></div>
+                                <div class="flex items-start gap-2 text-[10px]"><span class="text-red-400 font-bold shrink-0 w-14">Mar 23/06</span><span class="text-slate-600">HP Color LaserJet Pro 4303fdw · Tóner 230A</span></div>
+                                <div class="flex items-start gap-2 text-[10px]"><span class="text-red-400 font-bold shrink-0 w-14">Vie 26/06</span><span class="text-slate-600">HP Smart Tank 581 · Tintas GT52 y GT53</span></div>
+                                <div class="flex items-start gap-2 text-[10px]"><span class="text-red-400 font-bold shrink-0 w-14">Mar 30/06</span><span class="text-slate-600">HP LaserJet Pro 4003dw · Tóner 151A</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 bg-brand-navy rounded-xl p-3 flex items-center justify-between">
+                        <div>
+                            <p class="text-white text-xs font-bold">Incentivo corporativo · Meta junio</p>
+                            <p class="text-slate-300 text-[10px]">$30.000 en facturación acumulada · Premio: viaje Los Roques</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-[11px]" style="color:#00FF88">SUPRICOM. Tu mayorista de confianza. 🦁</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- fin área de slides -->
+
+        <!-- Footer de Control -->
+        <footer class="px-6 md:px-10 py-3 flex justify-between items-center border-t border-slate-100 z-10 bg-white shrink-0">
+            <div class="flex gap-1.5" id="dots-container"></div>
+            <div class="flex gap-2">
+                <button id="prev-btn" onclick="prevSlide()" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-brand-slate font-medium disabled:opacity-30 disabled:pointer-events-none">Atrás</button>
+                <button id="next-btn" onclick="nextSlide()" class="px-4 py-1.5 rounded-lg text-white text-xs font-bold transition-colors shadow-sm" style="background:#002DFD">Siguiente</button>
+            </div>
+        </footer>
+
+    </div><!-- fin contenedor principal -->
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const sideNextBtn = document.getElementById('side-next-btn');
+        const sidePrevBtn = document.getElementById('side-prev-btn');
+        const header = document.getElementById('presentation-header');
+        const dotsContainer = document.getElementById('dots-container');
+        let current = 0;
+
+        slides.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.className = `h-1.5 rounded-full transition-all duration-300 ${i === 0 ? 'w-5 bg-blue-600' : 'w-1.5 bg-slate-200'}`;
+            dot.id = `dot-${i}`;
+            dotsContainer.appendChild(dot);
+        });
+
+        function goTo(n) {
+            slides[current].classList.remove('active');
+            current = n;
+            slides[current].classList.add('active');
+            slides[current].classList.add('animate-fade-in');
+            setTimeout(() => slides[current].classList.remove('animate-fade-in'), 400);
+
+            slides.forEach((_, idx) => {
+                const dot = document.getElementById(`dot-${idx}`);
+                dot.className = idx === current
+                    ? 'h-1.5 w-5 bg-blue-600 rounded-full transition-all duration-300'
+                    : 'h-1.5 w-1.5 bg-slate-200 rounded-full transition-all duration-300';
+            });
+
+            header.classList.toggle('hidden', current === 0);
+            prevBtn.disabled = current === 0;
+            sidePrevBtn.disabled = current === 0;
+
+            if (current === slides.length - 1) {
+                nextBtn.textContent = 'Finalizar';
+                sideNextBtn.style.display = 'none';
+            } else {
+                nextBtn.textContent = 'Siguiente';
+                sideNextBtn.style.display = 'flex';
+            }
+        }
+
+        function nextSlide() { if (current < slides.length - 1) goTo(current + 1); }
+        function prevSlide() { if (current > 0) goTo(current - 1); }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        goTo(0);
+    </script>
+</body>
+</html>
